@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Mingler | 상품관리</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="stylesheet" th:href="@{/css/admin-products.css}"/>
+</head>
+<body class="admin-body">
+<div th:replace="~{layout/admin-header :: header('products')}"></div>
+
+<main class="admin-page" id="admin-products">
+    <header class="admin-page-head admin-product-heading">
+        <div><p class="admin-page-kicker">PRODUCT MANAGEMENT</p><h1>상품관리</h1><p>상품과 판매 상태를 한곳에서 관리하세요.</p></div>
+        <a class="ap-button ap-primary" th:href="@{/admin/products/new}">+ 상품 등록</a>
+    </header>
+    <section class="admin-content ap-panel" aria-label="상품 목록">
+        <form id="product-search" class="ap-search">
+            <label>상품명<input name="keyword" type="search" maxlength="100" placeholder="상품명으로 검색"/></label>
+            <label>판매 상태<select name="status"><option value="">전체 상태</option><option value="ON_SALE">판매중</option><option value="SOLD_OUT">품절</option><option value="HIDDEN">숨김</option></select></label>
+            <button class="ap-button ap-primary" type="submit">검색</button>
+        </form>
+        <p id="product-message" class="ap-message" role="status" aria-live="polite"></p>
+        <p id="product-total" class="ap-help"></p>
+        <div class="ap-table-scroll"><table class="ap-table">
+            <thead><tr><th scope="col">상품</th><th scope="col">가격</th><th scope="col">상태</th><th scope="col">유형</th><th scope="col">관리</th></tr></thead>
+            <tbody id="product-rows"></tbody>
+        </table></div>
+        <div class="ap-pagination"><button type="button" id="previous-page" class="ap-button" disabled>이전</button><span id="page-label"></span><button type="button" id="next-page" class="ap-button" disabled>다음</button></div>
+    </section>
+</main>
+<script th:src="@{/js/admin-products.js}" defer="defer"></script>
+</body></html>

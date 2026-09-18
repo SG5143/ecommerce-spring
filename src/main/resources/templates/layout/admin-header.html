@@ -12,7 +12,7 @@
                        th:attr="aria-current=${active == 'dashboard'} ? 'page' : null">대시보드</a>
                 </li>
                 <li>
-                    <a th:href="@{/admin/products}" class="not-implemented"
+                    <a th:href="@{/admin/products}"
                        th:classappend="${active == 'products'} ? ' is-active'">상품관리</a>
                 </li>
                 <li>

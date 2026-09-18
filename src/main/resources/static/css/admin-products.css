@@ -1,0 +1,54 @@
+
+.admin-product-heading { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.ap-panel { padding:28px; border:0; border-radius:0; background:#fff; }
+.ap-button { display:inline-flex; align-items:center; justify-content:center; padding:11px 18px; border:1px solid #d8dce3; border-radius:0; background:#fff; color:#263445; font:inherit; font-size:14px; text-decoration:none; cursor:pointer; white-space:nowrap; }
+.ap-button:hover { background:#f1f4f8; }
+.ap-primary { background:#253e55; border-color:#253e55; color:white; }
+.ap-primary:hover { background:#172d40; }
+.ap-danger { color:#b03636; }
+.ap-button:disabled { opacity:.5; cursor:not-allowed; }
+.ap-search { display:flex; gap:14px; align-items:flex-end; flex-wrap:wrap; }
+.ap-search label:first-child { flex:1; min-width:160px; }
+.ap-panel label { display:flex; flex-direction:column; gap:9px; font-size:14px; color:#344054; }
+.ap-panel input,.ap-panel select,.ap-panel textarea { box-sizing:border-box; width:100%; border:1px solid #cdd3dc; border-radius:0; background:#fff; padding:11px 12px; font:inherit; color:#263445; }
+.ap-panel textarea { resize:vertical; }
+.ap-panel :focus-visible { outline:3px solid #8eaccb; outline-offset:2px; }
+.ap-message { margin:16px 0; color:#355a43; white-space:pre-line; }
+.ap-message.is-error { color:#ac3030; }
+.ap-help { color:#697586; font-size:12px; line-height:1.65; }
+.ap-table-scroll { overflow-x:auto; }
+.ap-table { width:100%; border-collapse:collapse; text-align:left; font-size:14px; }
+.ap-table th { padding:14px 12px; background:#f6f8fa; color:#697586; font-weight:500; }
+.ap-table td { padding:18px 12px; border-bottom:1px solid #edf0f3; vertical-align:middle; }
+.ap-product-cell { display:flex; gap:14px; align-items:center; min-width:200px; }
+.ap-product-cell img { width:56px; height:64px; object-fit:cover; border-radius:0; background:#eef1f5; }
+.ap-row-actions { display:flex; gap:8px; }
+.ap-badge { display:inline-block; background:#edf3f7; border-radius:0; padding:5px 8px; white-space:nowrap; }
+.ap-pagination { display:flex; gap:20px; align-items:center; justify-content:center; margin-top:24px; font-size:14px; }
+.ap-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.ap-wide { grid-column:1 / -1; }
+.ap-panel fieldset { border:0; padding:0; margin:0; min-width:0; }
+.ap-section-title { font-size:18px; font-weight:600; margin-bottom:24px; }
+.ap-preview { display:flex; gap:20px; align-items:center; min-height:48px; }
+.ap-preview img { width:140px; height:160px; object-fit:contain; border:1px solid #edf0f3; border-radius:0; }
+.ap-editor-section { padding-top:28px; border-top:1px solid #edf0f3; }
+.ap-editor-head { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:18px; }
+.ap-editor-head h2 { margin:0 0 6px; font-size:18px; }
+.ap-editor-head p { margin:0; }
+.ap-option-list,.ap-image-list { display:grid; gap:12px; }
+.ap-option-row { display:grid; grid-template-columns:minmax(180px,2fr) minmax(130px,1fr) minmax(150px,1fr) auto; gap:12px; align-items:end; padding:16px 0; border-bottom:1px solid #edf0f3; }
+.ap-option-row:last-child,.ap-image-row:last-child { border-bottom:0; }
+.ap-image-row { display:grid; grid-template-columns:110px minmax(220px,1fr) auto; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #edf0f3; }
+.ap-image-row img { width:110px; height:110px; border:1px solid #edf0f3; object-fit:contain; background:#f7f8fa; }
+.ap-image-field { display:grid; gap:8px; }
+.ap-form-actions { display:flex; justify-content:flex-end; gap:12px; margin-top:30px; padding-top:24px; border-top:1px solid #edf0f3; }
+.ap-panel [hidden] { display:none !important; }
+@media(max-width:640px) { .admin-product-heading { align-items:flex-start; flex-direction:column; } .ap-panel { padding:18px; } .ap-form-grid { grid-template-columns:1fr; } .ap-search { align-items:stretch; } .ap-search label { flex:1; } .ap-form-actions { flex-wrap:wrap; } .ap-table { min-width:690px; } }
+@media(max-width:640px) {
+    .ap-search { flex-direction:column; }
+    .ap-search label { width:100%; }
+    .ap-search .ap-button { min-height:44px; }
+    .ap-editor-head { align-items:stretch; flex-direction:column; }
+    .ap-option-row,.ap-image-row { grid-template-columns:1fr; }
+    .ap-image-row img { width:100%; height:220px; }
+}
