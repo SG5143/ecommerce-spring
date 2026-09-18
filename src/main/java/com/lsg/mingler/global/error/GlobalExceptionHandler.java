@@ -7,6 +7,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /**
  * 전역 예외 처리. 예외를 응답으로 변환하는 동시에 로깅 레벨을 직접 관리
@@ -28,6 +29,12 @@ public class GlobalExceptionHandler {
         log.info("요청 본문 변환 실패 (400): {}", e.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(new ErrorResponse("요청 본문이 올바르지 않습니다."));
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleArgumentTypeMismatch(MethodArgumentTypeMismatchException e) {
+        log.info("요청 파라미터 변환 실패 (400): {}", e.getName());
+        return ResponseEntity.badRequest().body(new ErrorResponse("요청 파라미터 형식이 올바르지 않습니다."));
     }
 
     @ExceptionHandler(DuplicateException.class)

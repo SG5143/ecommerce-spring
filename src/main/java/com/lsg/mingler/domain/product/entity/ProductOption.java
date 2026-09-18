@@ -99,4 +99,31 @@ public class ProductOption {
         }
         this.stockQuantity = Math.addExact(this.stockQuantity, quantity);
     }
+
+    public void updateStock(int stockQuantity) {
+        if (stockQuantity < 0) {
+            throw new IllegalArgumentException("재고는 0 이상이어야 합니다.");
+        }
+        this.stockQuantity = stockQuantity;
+    }
+
+    public void updateForAdmin(String name, int extraPrice, int stockQuantity,
+                               int displayOrder, boolean defaultOption) {
+        this.name = name;
+        this.extraPrice = extraPrice;
+        updateStock(stockQuantity);
+        this.displayOrder = displayOrder;
+        this.isActive = true;
+        this.isDefault = defaultOption;
+    }
+
+    public void deactivate() {
+        this.isActive = false;
+        this.isDefault = false;
+    }
+
+    public void markDefault() {
+        this.isDefault = true;
+    }
+
 }

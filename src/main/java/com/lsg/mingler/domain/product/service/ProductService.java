@@ -71,9 +71,9 @@ public class ProductService {
                 .map(option -> new ProductDetail.Option(option.getId(), option.getName(),
                         option.getExtraPrice(), option.getStockQuantity()))
                 .toList();
-        boolean soldOut = !product.isOnSale() || (defaultOption != null
-                ? defaultOption.isSoldOut()
-                : options.isEmpty() || options.stream().allMatch(ProductDetail.Option::soldOut));
+        boolean soldOut = !product.isOnSale() || (!options.isEmpty()
+                ? options.stream().allMatch(ProductDetail.Option::soldOut)
+                : defaultOption == null || defaultOption.isSoldOut());
 
         return new ProductDetail(product.getId(), product.getCategoryId(), product.getName(),
                 product.getDescription(), product.getPrice(), product.getSalePrice(),

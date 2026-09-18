@@ -191,6 +191,27 @@ class ProductServiceTest {
     }
 
     @Test
+    void 기본구성과_선택옵션이_함께_있으면_선택옵션_재고로_품절을_판단한다() {
+        Product product = sampleProduct("옵션 전환 상품", 12000, null, "https://placehold.co/300x300?text=Basic");
+        ProductOption defaultOption = ProductOption.builder()
+                .productId(1L).name("기본 구성").stockQuantity(0).isDefault(true).build();
+        ProductOption selectableOption = ProductOption.builder()
+                .productId(1L).name("블랙").stockQuantity(5).isDefault(false).build();
+        ReflectionTestUtils.setField(defaultOption, "id", 20L);
+        ReflectionTestUtils.setField(selectableOption, "id", 21L);
+        when(productRepository.increaseViewCount(1L, Product.STATUS_HIDDEN)).thenReturn(1);
+        when(productRepository.findById(1L)).thenReturn(Optional.of(product));
+        when(productImageRepository.findAllByProductIdOrderByDisplayOrderAscIdAsc(1L)).thenReturn(List.of());
+        when(productOptionRepository.findAllByProductIdAndIsActiveTrueOrderByDisplayOrderAscIdAsc(1L))
+                .thenReturn(List.of(defaultOption, selectableOption));
+
+        ProductDetail detail = productService.getProductDetail(1L);
+
+        assertThat(detail.soldOut()).isFalse();
+        assertThat(detail.options()).extracting(ProductDetail.Option::name).containsExactly("블랙");
+    }
+
+    @Test
     void 이미지가_없으면_썸네일이_대표_이미지가_된다() {
         Product product = sampleProduct("울 코트", 158000, null, "https://placehold.co/300x300?text=Coat");
         when(productRepository.increaseViewCount(1L, Product.STATUS_HIDDEN)).thenReturn(1);

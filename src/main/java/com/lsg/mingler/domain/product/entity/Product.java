@@ -86,4 +86,20 @@ public class Product {
         return STATUS_ON_SALE.equals(status);
     }
 
+
+    public void updateDetails(Long categoryId, String name, String description, Integer price,
+                              Integer salePrice, String status, String thumbnailUrl) {
+        this.categoryId = categoryId;
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.salePrice = salePrice;
+        this.status = status;
+        this.thumbnailUrl = thumbnailUrl;
+    }
+
+    public void hide() {
+        this.status = STATUS_HIDDEN;
+    }
+
 }

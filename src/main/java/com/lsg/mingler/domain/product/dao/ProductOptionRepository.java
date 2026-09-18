@@ -24,4 +24,13 @@ public interface ProductOptionRepository extends JpaRepository<ProductOption, Lo
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT o FROM ProductOption o WHERE o.id IN :ids ORDER BY o.id")
     List<ProductOption> findAllByIdInForUpdate(@Param("ids") Collection<Long> ids);
+
+    List<ProductOption> findAllByProductIdIn(Collection<Long> productIds);
+
+    List<ProductOption> findAllByProductIdOrderByIdAsc(Long productId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT o FROM ProductOption o WHERE o.productId = :productId ORDER BY o.id")
+    List<ProductOption> findAllByProductIdForUpdate(@Param("productId") Long productId);
+
 }
