@@ -27,6 +27,7 @@
 .ap-pagination { display:flex; gap:20px; align-items:center; justify-content:center; margin-top:24px; font-size:14px; }
 .ap-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
 .ap-wide { grid-column:1 / -1; }
+.ap-price-status-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
 .ap-panel fieldset { border:0; padding:0; margin:0; min-width:0; }
 .ap-section-title { font-size:18px; font-weight:600; margin-bottom:24px; }
 .ap-preview { display:flex; gap:20px; align-items:center; min-height:48px; }
@@ -41,6 +42,13 @@
 .ap-image-row { display:grid; grid-template-columns:110px minmax(220px,1fr) auto; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid #edf0f3; }
 .ap-image-row img { width:110px; height:110px; border:1px solid #edf0f3; object-fit:contain; background:#f7f8fa; }
 .ap-image-field { display:grid; gap:8px; }
+.ap-detail-preview { display:grid; gap:8px; }
+.ap-detail-preview strong { color:#344054; font-size:13px; font-weight:600; }
+.ap-primary-image { display:grid; grid-template-columns:110px minmax(220px,1fr); gap:16px; align-items:center; padding-bottom:18px; }
+.ap-primary-preview { display:grid; gap:8px; }
+.ap-primary-preview strong { color:#344054; font-size:13px; font-weight:600; }
+.ap-primary-image .ap-preview { min-height:110px; }
+.ap-primary-image .ap-preview img { width:110px; height:110px; }
 .ap-form-actions { display:flex; justify-content:flex-end; gap:12px; margin-top:30px; padding-top:24px; border-top:1px solid #edf0f3; }
 .ap-panel [hidden] { display:none !important; }
 @media(max-width:640px) { .admin-product-heading { align-items:flex-start; flex-direction:column; } .ap-panel { padding:18px; } .ap-form-grid { grid-template-columns:1fr; } .ap-search { align-items:stretch; } .ap-search label { flex:1; } .ap-form-actions { flex-wrap:wrap; } .ap-table { min-width:690px; } }
@@ -49,6 +57,9 @@
     .ap-search label { width:100%; }
     .ap-search .ap-button { min-height:44px; }
     .ap-editor-head { align-items:stretch; flex-direction:column; }
+    .ap-price-status-row { grid-template-columns:1fr; }
+    .ap-primary-image { grid-template-columns:1fr; }
+    .ap-primary-image .ap-preview img { width:100%; height:220px; }
     .ap-option-row,.ap-image-row { grid-template-columns:1fr; }
     .ap-image-row img { width:100%; height:220px; }
 }

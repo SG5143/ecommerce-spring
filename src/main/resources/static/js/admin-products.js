@@ -198,12 +198,19 @@ document.addEventListener('DOMContentLoaded', function () {
                     image.src = url;
                 }
             }
+            function renumberImages() {
+                Array.from(imageList.querySelectorAll('.ap-image-row')).forEach(function (row, index) {
+                    row.querySelector('.ap-image-label').textContent = '상세 이미지 ' + (index + 1);
+                });
+            }
             function createImageRow(url) {
                 if (imageList.children.length >= 20) {
                     show('상세 이미지는 최대 20개까지 추가할 수 있습니다.', true);
                     return;
                 }
                 const row = element('div', null, 'ap-image-row');
+                const previewWrap = element('div', null, 'ap-detail-preview');
+                const imageLabel = element('strong', '', 'ap-image-label');
                 const image = element('img');
                 image.alt = '상세 이미지 미리보기';
                 image.hidden = true;
@@ -212,7 +219,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 const state = element('span', 'URL을 입력해주세요.', 'ap-help ap-image-state');
                 const removeImage = element('button', '이미지 삭제', 'ap-button ap-danger');
                 removeImage.type = 'button';
-                removeImage.addEventListener('click', function () { row.remove(); });
+                removeImage.addEventListener('click', function () {
+                    row.remove();
+                    renumberImages();
+                });
                 field.addEventListener('input', function () { updateImageRow(row); });
                 image.addEventListener('load', function () { image.hidden = false; state.textContent = ''; });
                 image.addEventListener('error', function () {
@@ -221,8 +231,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
                 const fieldWrap = element('div', null, 'ap-image-field');
                 fieldWrap.append(field, state);
-                row.append(image, fieldWrap, removeImage);
+                previewWrap.append(imageLabel, image);
+                row.append(previewWrap, fieldWrap, removeImage);
                 imageList.append(row);
+                renumberImages();
                 updateImageRow(row);
             }
             document.getElementById('add-option').addEventListener('click', function () { createOptionRow(null); });

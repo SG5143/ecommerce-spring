@@ -23,11 +23,11 @@
                     <label>상품명 *<input name="name" maxlength="100" required/></label>
                     <label>카테고리 *<select name="categoryId" required><option value="">카테고리 선택</option><option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option></select></label>
                     <label class="ap-wide">상품 설명<textarea name="description" rows="5" maxlength="10000" placeholder="상품 설명을 일반 텍스트로 입력하세요."></textarea></label>
-                    <label>정가 (원) *<input name="price" type="number" min="1" max="2147483647" step="1" required/></label>
-                    <label>할인가 (원)<input name="salePrice" type="number" min="0" max="2147483647" step="1" placeholder="할인 없음"/></label>
-                    <label>판매 상태 *<select name="status"><option value="ON_SALE">판매중</option><option value="SOLD_OUT">품절</option><option value="HIDDEN">숨김</option></select></label>
-                    <label class="ap-wide">대표 이미지 URL *<input name="thumbnailUrl" type="url" maxlength="500" placeholder="https://example.com/image.jpg" required/></label>
-                    <div class="ap-wide ap-preview"><img id="image-preview" alt="대표 이미지 미리보기" hidden/><span id="image-preview-message" class="ap-help">대표 이미지 URL을 입력하면 미리보기가 표시됩니다.</span></div>
+                    <div class="ap-wide ap-price-status-row">
+                        <label>정가 (원) *<input name="price" type="number" min="1" max="2147483647" step="1" required/></label>
+                        <label>할인가 (원)<input name="salePrice" type="number" min="0" max="2147483647" step="1" placeholder="할인 없음"/></label>
+                        <label>판매 상태 *<select name="status"><option value="ON_SALE">판매중</option><option value="SOLD_OUT">품절</option><option value="HIDDEN">숨김</option></select></label>
+                    </div>
                     <section class="ap-wide ap-editor-section" aria-labelledby="product-options-title">
                         <div class="ap-editor-head">
                             <div><h2 id="product-options-title">상품 옵션</h2><p class="ap-help">최대 20개. 기존 옵션 재고가 바뀌면 저장이 중단됩니다.</p></div>
@@ -37,8 +37,12 @@
                     </section>
                     <section class="ap-wide ap-editor-section" aria-labelledby="product-images-title">
                         <div class="ap-editor-head">
-                            <div><h2 id="product-images-title">상세 이미지</h2><p class="ap-help">최대 20개. 입력 순서대로 상품 상세에 표시됩니다.</p></div>
+                            <div><h2 id="product-images-title">상품 이미지</h2><p class="ap-help">대표 이미지와 상품 상세에 표시할 이미지를 관리합니다. 상세 이미지는 최대 20개이며 입력 순서대로 표시됩니다.</p></div>
                             <button type="button" class="ap-button" id="add-image">+ 이미지 추가</button>
+                        </div>
+                        <div class="ap-primary-image">
+                            <div class="ap-primary-preview"><strong>대표 이미지</strong><div class="ap-preview"><img id="image-preview" alt="대표 이미지 미리보기" hidden/><span id="image-preview-message" class="ap-help">대표 이미지 URL을 입력하면 미리보기가 표시됩니다.</span></div></div>
+                            <label>대표 이미지 URL *<input name="thumbnailUrl" type="url" maxlength="500" placeholder="https://example.com/image.jpg" required/></label>
                         </div>
                         <div id="image-list" class="ap-image-list"></div>
                     </section>
